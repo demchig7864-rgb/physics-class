@@ -1,0 +1,598 @@
+﻿
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physics Class | Физикийн хичээл</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f0f7f1;
+    color: #203b2b;
+}
+
+/* HEADER */
+header {
+    background: #126b3b;
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 3px 12px #0002;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    background: white;
+    color: #126b3b;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.logo h2 {
+    font-size: 21px;
+}
+
+.logo p {
+    font-size: 12px;
+    opacity: .8;
+    margin-top: 4px;
+}
+
+.students {
+    text-align: right;
+    font-size: 13px;
+}
+
+#studentNames {
+    margin-top: 6px;
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.student-tag {
+    background: #ffffff25;
+    padding: 6px 10px;
+    border-radius: 20px;
+}
+
+/* HERO */
+.hero {
+    background: linear-gradient(120deg,#126b3b,#32a66b);
+    color: white;
+    padding: 65px 8%;
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    line-height: 1.7;
+    max-width: 600px;
+    opacity: .9;
+}
+
+.hero button {
+    margin-top: 25px;
+    background: white;
+    color: #126b3b;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* CONTENT */
+.container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.section-title {
+    margin-bottom: 22px;
+    font-size: 25px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px #0000000b;
+    border: 1px solid #e0eee3;
+    transition: .2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card .icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #718076;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.card button {
+    margin-top: 18px;
+    padding: 11px 18px;
+    background: #16834a;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+/* QUIZ */
+.quiz {
+    display: none;
+    background: white;
+    margin-top: 35px;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #0001;
+}
+
+.progress {
+    height: 8px;
+    background: #e5eee7;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+#progressBar {
+    height: 8px;
+    width: 0%;
+    background: #16834a;
+    border-radius: 10px;
+    transition: .3s;
+}
+
+.option {
+    display: block;
+    padding: 15px;
+    border: 1px solid #dce8df;
+    border-radius: 9px;
+    margin: 12px 0;
+    cursor: pointer;
+}
+
+.option:hover {
+    background: #eaf6ee;
+}
+
+.option input {
+    margin-right: 10px;
+}
+
+.next-btn {
+    background: #16834a;
+    color: white;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+#result {
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.back-btn {
+    background: #64776b;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+footer {
+    margin-top: 60px;
+    padding: 30px;
+    text-align: center;
+    background: #104d2e;
+    color: white;
+}
+
+/* NAME POPUP */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: #0009;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.popup {
+    background: white;
+    padding: 35px;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.popup h2 {
+    margin-bottom: 15px;
+    color: #126b3b;
+}
+
+.popup input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    margin: 18px 0;
+    font-size: 16px;
+}
+
+.popup button {
+    width: 100%;
+    padding: 13px;
+    background: #16834a;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 15px;
+    }
+    .hero h1 {
+        font-size: 29px;
+    }
+    .students {
+        text-align: left;
+    }
+    #studentNames {
+        justify-content: flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAME POPUP -->
+<div class="overlay" id="namePopup">
+    <div class="popup">
+        <h2>🎓 Тавтай морил!</h2>
+        <p>Та нэрээ оруулж хичээлээ эхлүүлнэ үү.</p>
+        <input id="nameInput" placeholder="Таны нэр..." maxlength="30">
+        <button onclick="enterSite()">Хичээл эхлүүлэх</button>
+    </div>
+</div>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">
+        <div class="logo-icon">Ф</div>
+        <div>
+            <h2>PHYSICS CLASS</h2>
+            <p>Ерөнхий боловсролын хичээл</p>
+        </div>
+    </div>
+
+    <div class="students">
+        <b>👨‍🎓 Суралцагчид</b>
+        <div id="studentNames"></div>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <h1>Физикийн ертөнцөд тавтай морил!</h1>
+    <p>
+        Физикийн шинжлэх ухааныг сонирхолтойгоор
+        судалж, мэдлэгээ сорьж, өөрийгөө хөгжүүлээрэй.
+    </p>
+    <button onclick="startQuiz()">Хичээлээ эхлүүлэх →</button>
+</section>
+
+<!-- LESSONS -->
+<div class="container" id="lessons">
+
+    <h2 class="section-title">📚 Хичээлийн сэдвүүд</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">⚛️</div>
+            <h3>Ньютоны I хууль</h3>
+            <p>Инерцийн хууль болон биеийн хөдөлгөөний тухай.</p>
+            <button onclick="startQuiz()">Судлах →</button>
+        </div>
+
+        <div class="card">
+            <div class="icon">🚀</div>
+            <h3>Ньютоны II хууль</h3>
+            <p>Хүч, масс болон хурдатгалын хамаарал.</p>
+            <button onclick="alert('Энэ хичээл удахгүй нэмэгдэнэ!')">Удахгүй</button>
+        </div>
+
+        <div class="card">
+            <div class="icon">🌍</div>
+            <h3>Ньютоны III хууль</h3>
+            <p>Үйлчлэл ба эсрэг үйлчлэлийн хууль.</p>
+            <button onclick="alert('Энэ хичээл удахгүй нэмэгдэнэ!')">Удахгүй</button>
+        </div>
+
+    </div>
+
+    <!-- QUIZ -->
+    <div class="quiz" id="quiz">
+        <button class="back-btn" onclick="backHome()">← Буцах</button>
+
+        <h2 style="margin-top:20px">⚛️ Ньютоны I хууль</h2>
+        <p id="questionNumber"></p>
+
+        <div class="progress">
+            <div id="progressBar"></div>
+        </div>
+
+        <h3 id="question"></h3>
+
+        <div id="answers"></div>
+
+        <button class="next-btn" onclick="nextQuestion()">
+            Дараагийн асуулт →
+        </button>
+
+        <div id="result"></div>
+    </div>
+
+</div>
+
+<footer>
+    <h3>🎓 PHYSICS CLASS</h3>
+    <p>Ерөнхий боловсролын сургуулийн сурагчдад зориулав.</p>
+    <p style="margin-top:10px">© 2026 Physics Class</p>
+</footer>
+
+<script>
+
+// СУРАГЧИЙН НЭР
+let students = JSON.parse(localStorage.getItem("students") || "[]");
+
+function showStudents() {
+    document.getElementById("studentNames").innerHTML =
+        students.map(name =>
+            `<span class="student-tag">${escapeHTML(name)}</span>`
+        ).join("");
+}
+
+function escapeHTML(text) {
+    const div = document.createElement("div");
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+function enterSite() {
+    let name = document.getElementById("nameInput").value.trim();
+
+    if (!name) {
+        alert("Нэрээ оруулна уу!");
+        return;
+    }
+
+    if (!students.includes(name)) {
+        students.push(name);
+        localStorage.setItem("students", JSON.stringify(students));
+    }
+
+    document.getElementById("namePopup").style.display = "none";
+    showStudents();
+}
+
+if (students.length > 0) {
+    document.getElementById("namePopup").style.display = "none";
+}
+showStudents();
+
+document.getElementById("nameInput").addEventListener("keydown", e => {
+    if (e.key === "Enter") enterSite();
+});
+
+// АСУУЛТУУД
+const questions = [
+{
+q:"Ньютоны I хуулийг өөрөөр юу гэж нэрлэдэг вэ?",
+a:["Хүндийн хүчний хууль","Инерцийн хууль","Даралтын хууль","Энергийн хууль"],
+c:1
+},
+{
+q:"Инерц гэж юу вэ?",
+a:["Биеийн хурд нэмэгдэх","Биеийн хэлбэр өөрчлөгдөх","Биеийн хөдөлгөөний төлөвөө хадгалах шинж","Биеийн халалт"],
+c:2
+},
+{
+q:"Бие дээр үйлчлэх нийлбэр хүч тэг бол бие ямар байх вэ?",
+a:["Заавал хурдасна","Тайван эсвэл жигд шулуун хөдөлнө","Заавал зогсоно","Чиглэлээ өөрчилнө"],
+c:1
+},
+{
+q:"Ньютоны I хуулийг ямар нөхцөлд авч үздэг вэ?",
+a:["Инерциал тооллын системд","Зөвхөн усанд","Зөвхөн агаарт","Зөвхөн сансарт"],
+c:0
+},
+{
+q:"Бие тайван байгаагаа хадгалах нь ямар үзэгдэл вэ?",
+a:["Инерц","Үрэлт","Ууршилт","Дулаан дамжуулалт"],
+c:0
+},
+{
+q:"Автобус гэнэт хөдлөхөд зорчигч хойшоо хэлбийдэг нь юутай холбоотой вэ?",
+a:["Даралт","Инерц","Таталцал","Температур"],
+c:1
+},
+{
+q:"Хүчний нийлбэр тэг үед биеийн хурдатгал хэд вэ?",
+a:["10 м/с²","5 м/с²","0 м/с²","20 м/с²"],
+c:2
+},
+{
+q:"Жигд шулуун хөдөлгөөн гэж юу вэ?",
+a:["Хурд тогтмол, чиглэл тогтмол хөдөлгөөн","Хурд байнга нэмэгдэх","Бие эргэх","Бие зогсох"],
+c:0
+},
+{
+q:"Инерцийн хэмжээг ямар физик хэмжигдэхүүнээр илэрхийлдэг вэ?",
+a:["Температур","Масс","Урт","Хугацаа"],
+c:1
+},
+{
+q:"Ньютон ямар улсын эрдэмтэн байсан бэ?",
+a:["Франц","Англи","Герман","Орос"],
+c:1
+},
+{
+q:"Бие тайван байдалд байгаа бөгөөд түүнд үйлчлэх нийлбэр хүч тэг бол яах вэ?",
+a:["Тайван хэвээр байна","Хурдаа нэмнэ","Эргэнэ","Унах ёстой"],
+c:0
+},
+{
+q:"Ньютоны I хуулийн гол санаа юу вэ?",
+a:["Хүчгүй үед бие заавал хөдөлнө","Нийлбэр хүч тэг бол бие тайван эсвэл жигд шулуун хөдөлгөөнөө хадгална","Масс үргэлж өөрчлөгдөнө","Бүх бие хүндийн хүчтэй"],
+c:1
+}
+];
+
+let current = 0;
+let score = 0;
+let selected = null;
+
+function startQuiz() {
+    document.getElementById("lessons").scrollIntoView();
+    document.getElementById("quiz").style.display = "block";
+    document.getElementById("quiz").scrollIntoView({behavior:"smooth"});
+    current = 0;
+    score = 0;
+    loadQuestion();
+}
+
+function loadQuestion() {
+    selected = null;
+
+    let q = questions[current];
+
+    document.getElementById("questionNumber").innerText =
+        `Асуулт ${current + 1} / ${questions.length}`;
+
+    document.getElementById("progressBar").style.width =
+        ((current + 1) / questions.length * 100) + "%";
+
+    document.getElementById("question").innerText = q.q;
+    document.getElementById("result").innerText = "";
+
+    document.getElementById("answers").innerHTML =
+        q.a.map((answer,index) => `
+            <label class="option">
+                <input type="radio" name="answer" value="${index}">
+                ${answer}
+            </label>
+        `).join("");
+
+    document.querySelectorAll('input[name="answer"]').forEach(input => {
+        input.addEventListener("change", e => {
+            selected = Number(e.target.value);
+        });
+    });
+
+    document.querySelector(".next-btn").innerText =
+        current === questions.length - 1 ? "Дуусгах ✓" : "Дараагийн асуулт →";
+}
+
+function nextQuestion() {
+    if (selected === null) {
+        alert("Хариултаа сонгоно уу!");
+        return;
+    }
+
+    if (selected === questions[current].c) {
+        score++;
+    }
+
+    current++;
+
+    if (current < questions.length) {
+        loadQuestion();
+    } else {
+        showResult();
+    }
+}
+
+function showResult() {
+    document.getElementById("question").innerText = "🎉 Тест дууслаа!";
+    document.getElementById("answers").innerHTML = "";
+    document.getElementById("questionNumber").innerText = "Таны үр дүн";
+    document.querySelector(".next-btn").style.display = "none";
+
+    let percent = Math.round(score / questions.length * 100);
+
+    document.getElementById("result").innerHTML =
+        `Та ${questions.length}-аас ${score} зөв хариуллаа!<br>
+         Таны оноо: ${percent}%<br><br>
+         ${percent >= 80 ? "Маш сайн байна! 🏆" :
+           percent >= 50 ? "Сайн байна! Дахин давтаарай! 👍" :
+           "Дахин судлаад оролдоорой! 📚"}
+         <br><br>
+         <button class="next-btn" onclick="startQuiz()">Дахин эхлэх</button>`;
+
+    document.querySelector(".next-btn").style.display = "none";
+}
+
+function backHome() {
+    document.getElementById("quiz").style.display = "none";
+    document.getElementById("lessons").scrollIntoView();
+}
+
+</script>
+</body>
+</html>
